@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accord | Creative Digital Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ================= GLOBAL STYLES ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica', Arial, sans-serif; background: #000; color: white; scroll-behavior: smooth; overflow-x: hidden; }
+
+        /* ================= NAVBAR (Stacked Layout) ================= */
+        .navbar {
+            display: flex; flex-direction: column; align-items: center;
+            padding: 15px 5%; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(10px);
+            position: fixed; width: 100%; z-index: 1000; border-bottom: 1px solid #222;
+        }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 15px; }
+        .logo { font-size: 24px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: white; }
+        .search-container { 
+            display: flex; align-items: center; background: #111; border: 1px solid #333; 
+            padding: 8px 15px; border-radius: 25px; width: 60%; max-width: 400px;
+        }
+        .search-container input { background: transparent; border: none; color: white; outline: none; width: 100%; font-size: 13px; margin-left: 10px; }
+        .search-container i { color: #379E94; }
+        .nav-links { list-style: none; display: flex; gap: clamp(10px, 4vw, 30px); justify-content: center; width: 100%; border-top: 1px solid #222; padding-top: 12px; }
+        .nav-links a { color: white; text-decoration: none; font-size: clamp(10px, 1.5vw, 12px); font-weight: bold; text-transform: uppercase; cursor: pointer; transition: 0.3s; }
+        .nav-links a:hover { color: #379E94; }
+
+        @media (max-width: 480px) { .nav-top { flex-direction: column; gap: 10px; } .search-container { width: 100%; } .nav-links { gap: 12px; } }
+
+        /* ================= HERO & VIDEO ================= */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; }
+        .hero-video { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+        .hero-content { text-align: center; z-index: 10; padding: 0 20px; }
+        .hero-content h1 { font-size: clamp(35px, 8vw, 75px); text-transform: uppercase; letter-spacing: 5px; }
+
+        /* ================= OVERLAYS ================= */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 2000; transform: translateY(100%);
+            transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); overflow-y: auto; padding: 100px 5% 50px;
+        }
+        .overlay.active { transform: translateY(0); }
+        .close-btn { position: absolute; top: 30px; right: 5%; font-size: 35px; cursor: pointer; color: #379E94; }
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 40px 0; }
+        .item-card { background: #111; border-radius: 12px; overflow: hidden; border: 1px solid #222; cursor: pointer; transition: 0.3s; }
+        .item-card:hover { transform: translateY(-10px); border-color: #379E94; }
+        .item-card img { width: 100%; height: 220px; object-fit: cover; }
+        .item-card-body { padding: 20px; }
+        .detail-view { display: none; background: #111; padding: 30px; border-radius: 15px; margin-top: 30px; border: 1px solid #333; }
+        .detail-view.active { display: block; animation: fadeIn 0.5s; }
+
+        /* ================= WHO WE ARE ================= */
+        .section { padding: 120px 5% 80px; text-align: center; }
+        .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px; margin-top: 50px; }
+        .comp-box { background: #111; padding: 30px; border-radius: 15px; border: 1px solid #222; }
+        .comp-box i { font-size: 30px; color: #379E94; margin-bottom: 15px; }
+
+        /* ================= LET'S TALK SECTION ================= */
+        .talk-section { background: #fff; color: #000; padding: 80px 5%; }
+        .talk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 50px; }
+        .talk-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; }
+        .form-box { max-width: 700px; margin: 0 auto; background: #f9f9f9; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-box input, .form-box textarea { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .form-box button { width: 100%; padding: 18px; background: #000; color: #fff; border: none; font-weight: bold; cursor: pointer; border-radius: 8px; }
+
+        /* ================= CYAN FOOTER SECTION ================= */
+        .footer-cyan { background-color: #00c2cb; color: #000; padding: 60px 5% 40px; position: relative; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-top: 40px; }
+        .footer-links p { margin-bottom: 10px; font-weight: bold; cursor: pointer; }
+        .footer-address h4 { margin-bottom: 15px; text-transform: uppercase; font-size: 18px; }
+        .footer-address p { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+        .social-icons { display: flex; gap: 15px; margin: 25px 0; }
+        .social-icons i { font-size: 24px; cursor: pointer; transition: 0.3s; }
+        .legal-links { font-size: 12px; line-height: 2; margin-top: 30px; }
+        .footer-logo-box { background: white; color: #00c2cb; display: inline-block; padding: 15px 30px; font-weight: bold; font-size: 24px; border-radius: 5px; margin-top: 20px; }
+        .big-text { font-size: clamp(40px, 12vw, 100px); font-weight: bold; line-height: 0.8; margin-top: 60px; letter-spacing: -3px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-top">
+        <div class="logo">ACCORD</div>
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search strategy...">
+        </div>
+    </div>
+    <ul class="nav-links">
+        <li><a onclick="scrollToSection('who')">Who</a></li>
+        <li><a onclick="openOverlay('work-overlay')">Work</a></li>
+        <li><a onclick="openOverlay('insights-overlay')">Insights</a></li>
+        <li><a onclick="openOverlay('careers-overlay')">Careers</a></li>
+        <li><a onclick="openOverlay('contact-overlay')">Contact</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="Video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+        <h1>Creative Digital Agency</h1>
+        <p>AI POWERED STRATEGY</p>
+    </div>
+</section>
+
+<section id="who" class="section">
+    <h2 style="color:#379E94; margin-bottom: 40px;">WHO WE ARE</h2>
+    <div class="grid-layout">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600" style="width:100%; border-radius:15px;">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600" style="width:100%; border-radius:15px;">
+    </div>
+    <div class="comp-grid">
+        <div class="comp-box"><i class="fa-solid fa-bullhorn"></i><p>Media</p></div>
+        <div class="comp-box"><i class="fa-solid fa-code"></i><p>Digital</p></div>
+        <div class="comp-box"><i class="fa-solid fa-palette"></i><p>Creative</p></div>
+        <div class="comp-box"><i class="fa-solid fa-chess-knight"></i><p>Strategy</p></div>
+        <div class="comp-box"><i class="fa-solid fa-gauge-high"></i><p>Performance</p></div>
+    </div>
+</section>
+
+<div id="work-overlay" class="overlay">
+    <span class="close-btn" onclick="closeOverlay('work-overlay')">✕</span>
+    <h1>Our Projects</h1>
+    <div class="grid-layout">
+        <div class="item-card" onclick="showDetail('work', 1)"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400"><div class="item-card-body"><h4>Project Alpha</h4></div></div>
+        <div class="item-card" onclick="showDetail('work', 2)"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400"><div class="item-card-body"><h4>AI Analytics</h4></div></div>
+        <div class="item-card" onclick="showDetail('work', 3)"><img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=400"><div class="item-card-body"><h4>Cloud Shield</h4></div></div>
+        <div class="item-card" onclick="showDetail('work', 4)"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400"><div class="item-card-body"><h4>Digital Hub</h4></div></div>
+        <div class="item-card" onclick="showDetail('work', 5)"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=400"><div class="item-card-body"><h4>NextGen Web</h4></div></div>
+        <div class="item-card" onclick="showDetail('work', 6)"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=400"><div class="item-card-body"><h4>Strategy Pro</h4></div></div>
+    </div>
+    <div id="work-detail" class="detail-view">
+        <h2 id="work-title" style="color:#379E94;"></h2>
+        <p id="work-text" style="margin-top:15px; line-height:1.6;"></p>
+    </div>
+</div>
+
+<div id="insights-overlay" class="overlay">
+    <span class="close-btn" onclick="closeOverlay('insights-overlay')">✕</span>
+    <h1>Latest Insights</h1>
+    <div class="grid-layout">
+        <div class="item-card" onclick="showDetail('ins', 1)"><img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400"><div class="item-card-body"><h4>AI Revolution</h4></div></div>
+        <div class="item-card" onclick="showDetail('ins', 2)"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400"><div class="item-card-body"><h4>Data Strategies</h4></div></div>
+        <div class="item-card" onclick="showDetail('ins', 3)"><img src="https://images.unsplash.com/photo-1504868584819-f8e905263543?w=400"><div class="item-card-body"><h4>UX Future</h4></div></div>
+        <div class="item-card" onclick="showDetail('ins', 4)"><img src="https://images.unsplash.com/photo-1551288049-bbbda5366392?w=400"><div class="item-card-body"><h4>Smart Media</h4></div></div>
+        <div class="item-card" onclick="showDetail('ins', 5)"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400"><div class="item-card-body"><h4>Tech Shield</h4></div></div>
+        <div class="item-card" onclick="showDetail('ins', 6)"><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400"><div class="item-card-body"><h4>Creative Ops</h4></div></div>
+    </div>
+    <div id="ins-detail" class="detail-view">
+        <h2 id="ins-title" style="color:#379E94;"></h2>
+        <p id="ins-text" style="margin-top:15px; line-height:1.8; color:#ccc;"></p>
+    </div>
+</div>
+
+<div id="careers-overlay" class="overlay">
+    <span class="close-btn" onclick="closeOverlay('careers-overlay')">✕</span>
+    <h1>Join Accord</h1>
+    <div class="grid-layout">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400" style="border-radius:10px;">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" style="border-radius:10px;">
+        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=400" style="border-radius:10px;">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" style="border-radius:10px;">
+    </div>
+    <div style="max-width: 800px; margin: 40px auto; background:#111; padding:30px; border-radius:15px; text-align: left;">
+        <h3 style="color:#379E94;">Next Step: Your Journey Starts Here</h3>
+        <p style="margin-top:15px; line-height:1.6;">Once you apply, our talent acquisition team will review your portfolio. If there's a match, we'll schedule a discovery call.</p>
+    </div>
+</div>
+
+<div id="contact-overlay" class="overlay">
+    <span class="close-btn" onclick="closeOverlay('contact-overlay')">✕</span>
+    <h1>Apply Now</h1>
+    <div class="form-box" style="background:#111; color:white; margin-top:30px;">
+        <form>
+            <input type="text" placeholder="Full Name" required style="background:#000; color:white;">
+            <input type="email" placeholder="Email Address" required style="background:#000; color:white;">
+            <textarea placeholder="Tell us about your skills..." rows="5" style="background:#000; color:white;"></textarea>
+            <button type="submit" style="background:#379E94;">SUBMIT APPLICATION</button>
+        </form>
+    </div>
+</div>
+
+<section class="talk-section">
+    <h1 style="font-size: 50px; margin-bottom: 30px;">Let's Talk ↗</h1>
+    <div class="talk-grid">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=300">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=300">
+    </div>
+    <div class="form-box">
+        <form>
+            <input type="text" placeholder="Question or Subject">
+            <textarea placeholder="Share your idea or project details..." rows="4"></textarea>
+            <button type="submit">SEND TO ACCORD</button>
+        </form>
+    </div>
+</section>
+
+<footer class="footer-cyan">
+    <div class="footer-grid">
+        <div class="footer-links">
+            <p onclick="scrollToSection('who')">Who we are</p>
+            <p onclick="openOverlay('work-overlay')">What we do</p>
+            <p onclick="openOverlay('work-overlay')">Our work</p>
+            <p onclick="openOverlay('insights-overlay')">Insights</p>
+            <p onclick="openOverlay('careers-overlay')">Careers</p>
+            <div class="social-icons">
+                <i class="fa-brands fa-linkedin"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+        </div>
+        <div class="footer-address">
+            <h4>London</h4>
+            <p>Accord Marketing, <br> 1 Waterhouse Square, <br> London EC1N 2ST.</p>
+            <h4>South-West</h4>
+            <p>The Node, 1 Enterprise Road, <br> Roundswell, Barnstaple, <br> Devon EX31 3YB.</p>
+        </div>
+        <div class="footer-contact">
+            <h4>All enquiries</h4>
+            <p>02072 712 481</p>
+            <div class="legal-links">
+                <p>Terms of Business</p>
+                <p>Cookie & Privacy Policy</p>
+                <p>Applicant Privacy Notice</p>
+                <p>Website Terms</p>
+            </div>
+            <div class="footer-logo-box">ACCORD</div>
+        </div>
+    </div>
+    <h1 class="big-text">Assume nothing.</h1>
+</footer>
+
+<script>
+    function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+    function openOverlay(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+    function closeOverlay(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; }
+
+    const data = {
+        work: {
+            1: { title: "Project Alpha", text: "A digital transformation project for high-growth enterprises." },
+            2: { title: "AI Analytics", text: "Predictive insights platform for global marketing data." },
+            3: { title: "Cloud Shield", text: "Enterprise-grade cybersecurity for financial cloud systems." },
+            4: { title: "Digital Hub", text: "Centralized collaboration platform for global creative teams." },
+            5: { title: "NextGen Web", text: "Web3 and immersive 3D browser experiences for retail." },
+            6: { title: "Strategy Pro", text: "Data-led media strategy and execution for tier-1 brands." }
+        },
+        ins: {
+            1: { title: "AI Design Revolution", text: "Artificial Intelligence is completely redefining brand identity." },
+            2: { title: "Data-Driven Decisions", text: "Intuition alone is no longer enough for strategy." },
+            3: { title: "UX Future", text: "Creating seamless experiences that adapt in real-time." },
+            4: { title: "Smart Media", text: "Media buying through algorithmic optimization." },
+            5: { title: "Tech Shield", text: "Cybersecurity as a core brand value." },
+            6: { title: "Creative Operations", text: "Scaling creativity through streamlined production systems." }
+        }
+    };
+
+    function showDetail(type, id) {
+        document.getElementById(type + '-title').innerText = data[type][id].title;
+        document.getElementById(type + '-text').innerText = data[type][id].text;
+        document.getElementById(type + '-detail').classList.add('active');
+        document.getElementById(type + '-detail').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
